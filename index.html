@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Connection Observatory</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER / NAVIGATION
+  ═══════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+            <line x1="20" y1="2" x2="20" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="20" y1="30" x2="20" y2="38" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="2" y1="20" x2="10" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="38" y2="20" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Human Connection Observatory</span>
+          <span class="brand-subtitle">Field Research Station · Est. 2026</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-btn active" data-section="dashboard" aria-current="page">Dashboard</button>
+        <button class="nav-btn" data-section="analyzer">Analyzer</button>
+        <button class="nav-btn" data-section="archive">Archive</button>
+        <button class="nav-btn" data-section="timeline">Timeline</button>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle Observatory / Laboratory mode">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Observatory</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="analyzer">Analyzer</button>
+      <button class="nav-btn" data-section="archive">Archive</button>
+      <button class="nav-btn" data-section="timeline">Timeline</button>
+    </div>
+  </header>
+
+  <main class="main-content" id="mainContent">
+
+    <!-- ═══════════════════════════════════════════════════════
+         SECTION 1: DASHBOARD
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-dashboard" class="section active" aria-label="Dashboard">
+
+      <!-- Hero Panel -->
+      <div class="panel hero-panel">
+        <div class="panel-grid-decoration" aria-hidden="true">
+          <div class="grid-line grid-line--h"></div>
+          <div class="grid-line grid-line--v"></div>
+          <div class="crosshair crosshair--tl"></div>
+          <div class="crosshair crosshair--tr"></div>
+          <div class="crosshair crosshair--bl"></div>
+          <div class="crosshair crosshair--br"></div>
+          <div class="orbit-ring orbit-ring--1" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring--2" aria-hidden="true"></div>
+          <div class="orbit-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Collecting evidence.</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting" id="heroGreeting">Good evening,</span>
+            <span class="hero-name" id="heroName">Tania</span>
+            <span class="cursor-blink" aria-hidden="true">_</span>
+          </h1>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Current Research Subject</span>
+              <span class="meta-value" id="researchSubject">Andrew Mettesen</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Research Question</span>
+              <span class="meta-value meta-value--italic">"How do we know a human connection is real if it cannot be directly observed?"</span>
+            </div>
+          </div>
+
+          <div class="hero-hypothesis">
+            <span class="hypothesis-label">Current Hypothesis</span>
+            <p class="hypothesis-text">Meaningful connections are worth studying.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clock + Name Row -->
+      <div class="panel-row">
+        <!-- Clock Panel -->
+        <div class="panel clock-panel" aria-label="Current time and date">
+          <div class="panel-header">
+            <span class="panel-label">Mission Clock</span>
+            <span class="panel-tag">UTC LOCAL</span>
+          </div>
+          <div class="clock-display">
+            <div class="clock-time" id="clockTime" aria-live="polite">00:00:00</div>
+            <div class="clock-date" id="clockDate">Loading...</div>
+          </div>
+          <div class="clock-subtext">
+            <span id="clockGreeting">Good evening</span> — observation window active
+          </div>
+        </div>
+
+        <!-- Name Panel -->
+        <div class="panel name-panel" aria-label="Observer identity">
+          <div class="panel-header">
+            <span class="panel-label">Observer Identity</span>
+            <span class="panel-tag">CUSTOMIZABLE</span>
+          </div>
+          <div class="name-display">
+            <span class="name-label">Current observer</span>
+            <span class="name-value" id="nameDisplay">Tania</span>
+          </div>
+          <div class="name-edit-form">
+            <label for="nameInput" class="visually-hidden">Enter your name</label>
+            <input
+              type="text"
+              id="nameInput"
+              class="name-input"
+              placeholder="Enter your name…"
+              maxlength="40"
+              aria-label="Observer name"
+            />
+            <button class="btn btn--primary" id="saveNameBtn">Save</button>
+          </div>
+          <p class="name-confirmation" id="nameConfirmation" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Quote Panel -->
+      <div class="panel quote-panel" aria-label="Observatory quote">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote class="quote-text" id="quoteText">
+          Every meaningful connection leaves traces.
+        </blockquote>
+        <div class="quote-attribution">— Observatory Field Notes</div>
+        <button class="btn btn--ghost quote-refresh" id="quoteRefresh" aria-label="Show new quote">
+          Next Observation →
+        </button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" role="region" aria-label="Research statistics">
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">◎</div>
+          <div class="stat-value" id="statMemories">0</div>
+          <div class="stat-label">Memories Archived</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">⊕</div>
+          <div class="stat-value" id="statScore">—</div>
+          <div class="stat-label">Last Connection Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">◈</div>
+          <div class="stat-value" id="statStrength">—</div>
+          <div class="stat-label">Connection Strength</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">⊗</div>
+          <div class="stat-value" id="statSubject">Andrew M.</div>
+          <div class="stat-label">Primary Subject</div>
+        </div>
+      </div>
+
+      <!-- Music Panel -->
+      <div class="panel music-panel" aria-label="Observatory Soundtrack">
+        <div class="panel-header">
+          <span class="panel-label">Observatory Soundtrack</span>
+          <span class="panel-tag">RECOMMENDED LISTENING</span>
+        </div>
+
+        <div class="music-player-ui">
+          <!-- Vinyl graphic -->
+          <div class="music-vinyl" aria-hidden="true">
+            <div class="vinyl-disc">
+              <div class="vinyl-groove vinyl-groove--1"></div>
+              <div class="vinyl-groove vinyl-groove--2"></div>
+              <div class="vinyl-groove vinyl-groove--3"></div>
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+
+          <!-- Track info -->
+          <div class="music-info-block">
+            <div class="music-now-playing">
+              <span class="music-now-dot" aria-hidden="true"></span>
+              <span class="music-now-label">Recommended soundtrack</span>
+            </div>
+            <div class="music-title">Math &amp; Emotion</div>
+            <div class="music-artist">Klangstabil</div>
+            <div class="music-meta-row">
+              <span class="music-meta-tag">Ant-Zen</span>
+              <span class="music-meta-tag">2008</span>
+              <span class="music-meta-tag">Electronic · IDM · Industrial</span>
+            </div>
+
+            <p class="music-description">
+              A meditation on the tension between reason and feeling — Apollo and Dionysus in electronic form. A fitting companion for studying invisible forces.
+            </p>
+
+            <!-- Fake waveform / visualizer bar -->
+            <div class="music-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Tracklist -->
+            <ol class="music-tracklist">
+              <li class="music-track"><span class="track-num">01</span><span class="track-name">The Square Root of One</span><span class="track-dur">4:46</span></li>
+              <li class="music-track"><span class="track-num">02</span><span class="track-name">Perdere Per Vincere</span><span class="track-dur">5:13</span></li>
+              <li class="music-track"><span class="track-num">03</span><span class="track-name">Love Has Too Much Audience</span><span class="track-dur">4:45</span></li>
+              <li class="music-track"><span class="track-num">04</span><span class="track-name">Fighting Colours</span><span class="track-dur">6:45</span></li>
+              <li class="music-track"><span class="track-num">05</span><span class="track-name">Gridami</span><span class="track-dur">5:17</span></li>
+              <li class="music-track"><span class="track-num">06</span><span class="track-name">Hanham vs. Steinitz</span><span class="track-dur">6:36</span></li>
+              <li class="music-track"><span class="track-num">07</span><span class="track-name">Lauf, Lauf!</span><span class="track-dur">5:20</span></li>
+              <li class="music-track"><span class="track-num">08</span><span class="track-name">Good Night Kingdom</span><span class="track-dur">5:36</span></li>
+              <li class="music-track"><span class="track-num">09</span><span class="track-name">Beziehungsohr</span><span class="track-dur">3:59</span></li>
+              <li class="music-track"><span class="track-num">10</span><span class="track-name">Twisted Words</span><span class="track-dur">4:44</span></li>
+            </ol>
+
+            <div class="music-stream-links">
+              <span class="music-stream-label">Stream on</span>
+              <a href="https://ant-zen.bandcamp.com/album/math-emotion" target="_blank" rel="noopener noreferrer" class="music-stream-btn music-stream-btn--bandcamp">Bandcamp</a>
+              <a href="https://www.deezer.com/album/6316718" target="_blank" rel="noopener noreferrer" class="music-stream-btn">Deezer</a>
+              <a href="https://music.apple.com/us/album/math-emotion/300554940" target="_blank" rel="noopener noreferrer" class="music-stream-btn">Apple Music</a>
+            </div>
+
+            <p class="music-own-note">
+              Own the file? Place it as <code>audio/maths-and-emotion.mp3</code> in the project folder and a built-in player will activate automatically.
+            </p>
+          </div>
+        </div>
+
+        <!-- Built-in player — controlled via mini player in corner -->
+        <div class="music-local-player" id="localPlayer" hidden>
+          <p class="player-track-label">▶ Playing via the player in the bottom-right corner</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SECTION 2: ANALYZER
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-analyzer" class="section" aria-label="Connection Analyzer" hidden>
+
+      <div class="section-header">
+        <h2 class="section-title">Relational Gravity Analyzer</h2>
+        <p class="section-subtitle">Apply a symbolic model to measure the invisible force between two individuals.</p>
+      </div>
+
+      <div class="analyzer-layout">
+        <!-- Form Panel -->
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <span class="panel-label">Input Parameters</span>
+            <span class="panel-tag">FIELD DATA</span>
+          </div>
+
+          <form id="analyzerForm" class="analyzer-form" novalidate>
+
+            <div class="form-group">
+              <label for="personName" class="form-label">Research Subject</label>
+              <input
+                type="text"
+                id="personName"
+                class="form-input"
+                placeholder="Full name…"
+                value="Andrew Mettesen"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="conversations" class="form-label">Meaningful Conversations</label>
+                <input
+                  type="number"
+                  id="conversations"
+                  class="form-input"
+                  placeholder="0"
+                  value="35"
+                  min="0"
+                  max="9999"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <div class="form-group">
+                <label for="distance" class="form-label">Distance (km)</label>
+                <input
+                  type="number"
+                  id="distance"
+                  class="form-input"
+                  placeholder="0"
+                  value="12000"
+                  min="1"
+                  max="99999"
+                  required
+                  aria-required="true"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="trustLevel" class="form-label">Trust Level
+                  <span class="range-value" id="trustDisplay">9</span>/10
+                </label>
+                <input
+                  type="range"
+                  id="trustLevel"
+                  class="form-range"
+                  min="1"
+                  max="10"
+                  value="9"
+                  aria-valuemin="1"
+                  aria-valuemax="10"
+                  aria-valuenow="9"
+                />
+              </div>
+              <div class="form-group">
+                <label for="emotionalSupport" class="form-label">Emotional Support
+                  <span class="range-value" id="supportDisplay">8</span>/10
+                </label>
+                <input
+                  type="range"
+                  id="emotionalSupport"
+                  class="form-range"
+                  min="1"
+                  max="10"
+                  value="8"
+                  aria-valuemin="1"
+                  aria-valuemax="10"
+                  aria-valuenow="8"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sharedInterests" class="form-label">Shared Interests</label>
+              <input
+                type="text"
+                id="sharedInterests"
+                class="form-input"
+                placeholder="e.g. Books, Philosophy, Music…"
+                value="Books, Christianity, Philosophy, Physics"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--wide">
+                <span>Analyze Connection</span>
+                <span class="btn-icon" aria-hidden="true">⊕</span>
+              </button>
+              <button type="button" class="btn btn--ghost" id="resetFormBtn">Reset</button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="panel results-panel" id="resultsPanel">
+          <div class="panel-header">
+            <span class="panel-label">Analysis Results</span>
+            <span class="panel-tag" id="resultsBadge">AWAITING DATA</span>
+          </div>
+
+          <div class="results-empty" id="resultsEmpty">
+            <div class="empty-icon" aria-hidden="true">◌</div>
+            <p class="empty-title">Awaiting data collection.</p>
+            <p class="empty-sub">Complete the input parameters to initiate analysis.</p>
+          </div>
+
+          <div class="results-content" id="resultsContent" hidden>
+
+            <div class="score-display">
+              <div class="score-subject" id="scoreSubject">—</div>
+              <div class="score-value-wrapper">
+                <div class="score-value" id="scoreValue">0.00</div>
+                <div class="score-unit">connection units</div>
+              </div>
+            </div>
+
+            <!-- Gauge -->
+            <div class="gauge-container" role="img" aria-label="Connection strength meter">
+              <div class="gauge-track">
+                <div class="gauge-fill" id="gaugeFill"></div>
+                <div class="gauge-glow" id="gaugeGlow"></div>
+              </div>
+              <div class="gauge-labels" aria-hidden="true">
+                <span>Weak</span>
+                <span>Moderate</span>
+                <span>Strong</span>
+                <span>Exceptional</span>
+              </div>
+            </div>
+
+            <div class="strength-badge-wrapper">
+              <div class="strength-badge" id="strengthBadge">—</div>
+            </div>
+
+            <div class="interests-display" id="interestsDisplay" hidden>
+              <span class="interests-label">Shared Resonances</span>
+              <div class="interests-tags" id="interestsTags"></div>
+            </div>
+
+            <div class="formula-display" aria-label="Formula explanation">
+              <div class="formula-label">Symbolic Model</div>
+              <div class="formula">
+                <span class="formula-part" id="fConv">—</span>
+                <span class="formula-op">×</span>
+                <span class="formula-part" id="fTrust">—</span>
+                <span class="formula-op">×</span>
+                <span class="formula-part" id="fSupport">—</span>
+                <span class="formula-op">÷</span>
+                <span class="formula-part" id="fDist">—</span>
+              </div>
+              <div class="formula-legend">conversations · trust · support ÷ distance factor</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Panel -->
+      <div class="panel report-panel" id="reportPanel" hidden>
+        <div class="panel-header">
+          <span class="panel-label">Relational Gravity Report</span>
+          <span class="panel-tag" id="reportDate">—</span>
+        </div>
+        <div class="report-content" id="reportContent">
+          <!-- Generated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SECTION 3: MEMORY ARCHIVE
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-archive" class="section" aria-label="Memory Archive" hidden>
+
+      <div class="section-header">
+        <h2 class="section-title">Memory Archive</h2>
+        <p class="section-subtitle">Document the evidence. Every meaningful interaction leaves a trace worth preserving.</p>
+      </div>
+
+      <!-- Add / Edit Memory Form -->
+      <div class="panel memory-form-panel">
+        <div class="panel-header">
+          <span class="panel-label" id="memoryFormLabel">Record New Observation</span>
+          <span class="panel-tag">LOG ENTRY</span>
+        </div>
+
+        <form id="memoryForm" class="memory-form" novalidate>
+          <input type="hidden" id="editIndex" value="-1" />
+
+          <div class="form-row">
+            <div class="form-group form-group--wide">
+              <label for="memTitle" class="form-label">Observation Title</label>
+              <input
+                type="text"
+                id="memTitle"
+                class="form-input"
+                placeholder="e.g. Gravity Conversation…"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="form-group">
+              <label for="memDate" class="form-label">Date</label>
+              <input
+                type="date"
+                id="memDate"
+                class="form-input"
+                required
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="memDescription" class="form-label">Field Notes</label>
+            <textarea
+              id="memDescription"
+              class="form-textarea"
+              placeholder="Describe the observation in detail…"
+              rows="4"
+              required
+              aria-required="true"
+            ></textarea>
+          </div>
+
+          <p class="form-validation-msg" id="memValidation" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="memSubmitBtn">
+              <span id="memSubmitLabel">Archive Memory</span>
+              <span class="btn-icon" aria-hidden="true">◎</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Memory List -->
+      <div class="panel memories-list-panel">
+        <div class="panel-header">
+          <span class="panel-label">Archived Observations</span>
+          <span class="panel-tag" id="memoriesCount">0 entries</span>
+        </div>
+
+        <div class="memories-empty" id="memoriesEmpty">
+          <div class="empty-icon" aria-hidden="true">◌</div>
+          <p class="empty-title">No observations recorded yet.</p>
+          <p class="empty-sub">Begin documenting meaningful interactions.</p>
+        </div>
+
+        <ul class="memories-list" id="memoriesList" role="list" aria-label="Memory list">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SECTION 4: TIMELINE
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-timeline" class="section" aria-label="Connection Timeline" hidden>
+
+      <div class="section-header">
+        <h2 class="section-title">Connection Timeline</h2>
+        <p class="section-subtitle">A chronological record of observations — the trajectory of an invisible force.</p>
+      </div>
+
+      <div class="timeline-controls">
+        <div class="panel timeline-controls-panel">
+          <div class="sort-group" role="group" aria-label="Sort timeline">
+            <span class="sort-label">Sort by:</span>
+            <button class="sort-btn active" id="sortNewest" aria-pressed="true">Newest First</button>
+            <button class="sort-btn" id="sortOldest" aria-pressed="false">Oldest First</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-empty" id="timelineEmpty">
+        <div class="panel">
+          <div class="empty-icon" aria-hidden="true">◌</div>
+          <p class="empty-title">No observations recorded yet.</p>
+          <p class="empty-sub">Begin documenting meaningful interactions in the Archive.</p>
+        </div>
+      </div>
+
+      <div class="timeline-container" id="timelineContainer" role="list" aria-label="Connection timeline">
+        <!-- Populated dynamically -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Autoplay prompt banner -->
+  <div class="autoplay-prompt" id="autoplayPrompt" aria-live="polite">
+    <span class="autoplay-prompt-icon" aria-hidden="true">♫</span>
+    <span>Click anywhere to begin the soundtrack</span>
+    <button class="autoplay-prompt-close" id="autoplayPromptClose" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- Persistent mini player -->
+  <div class="mini-player" id="miniPlayer" role="region" aria-label="Music player">
+    <audio id="audioPlayer" preload="auto" loop>
+      <source src="audio/maths-and-emotion.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="mini-player-track">
+      <span class="mini-player-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="mini-player-title">Math &amp; Emotion</span>
+      <span class="mini-player-artist">Klangstabil</span>
+    </div>
+    <div class="mini-player-controls">
+      <button class="mini-btn" id="miniPlayPause" aria-label="Play / Pause">⏸</button>
+      <input type="range" class="mini-seek" id="miniSeek" value="0" min="0" max="100" step="0.1" aria-label="Seek" />
+      <button class="mini-btn mini-btn--mute" id="miniMute" aria-label="Mute / Unmute">🔊</button>
+      <input type="range" class="mini-vol" id="miniVol" value="70" min="0" max="100" aria-label="Volume" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Human Connection Observatory</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Field Research Station</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Data stored locally</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
